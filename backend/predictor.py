@@ -10,10 +10,13 @@ from joblib import load
 # load .env content to env vars
 load_dotenv()
 
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+MODEL_PATH = PROJECT_ROOT / os.getenv("MODEL_DIR", "model_dir") / os.getenv("MODEL_NAME", "heart_disease_prediction_model.joblib")
+LOG_PATH = PROJECT_ROOT / os.getenv("LOG_DIR", "logs") / os.getenv("LOG_NAME", "app.log")
 
-PROJECT_ROOT = Path(os.getenv("PROJECT_ROOT")).resolve()
-MODEL_PATH = PROJECT_ROOT / os.getenv("MODEL_DIR") / os.getenv("MODEL_NAME")
-LOG_PATH = PROJECT_ROOT / os.getenv("LOG_DIR") / os.getenv("LOG_NAME")
+# PROJECT_ROOT = Path(os.getenv("PROJECT_ROOT")).resolve()
+# MODEL_PATH = PROJECT_ROOT / os.getenv("MODEL_DIR") / os.getenv("MODEL_NAME")
+# LOG_PATH = PROJECT_ROOT / os.getenv("LOG_DIR") / os.getenv("LOG_NAME")
 
 LOG_PATH.parent.mkdir(parents=True, exist_ok=True)
 
